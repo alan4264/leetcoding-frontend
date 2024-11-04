@@ -1,0 +1,53 @@
+const path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const TerserWebpackPlugin = require("terser-webpack-plugin");
+
+const webpackConfig =  {
+    watch: true,
+    entry: "./src/index.js",
+    output: {
+        path: path.resolve(__dirname, "build"),
+        filename: "bundle.js",
+    },
+    module: {
+        rules: [
+            {
+                test: /\.(js|jsx)$/,
+                exclude: /node_modules/,
+                use: {
+                    loader: "babel-loader",
+                }
+            },
+        ],
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            template: path.resolve(__dirname, "public/index.html"),
+            filename: "index.html",
+        }),
+    ],
+    optimization: {
+        minimizer: [
+            new TerserWebpackPlugin({
+                extractComments: false,
+                terserOptions: {
+                    format: {
+                        comments: false,
+                    },
+                },
+            }),
+        ],
+    },
+    devServer: {
+        static: {
+            directory: path.resolve(__dirname, "public"),
+        },
+        compress: true,
+        port: 80,
+        hot: true,
+        historyApiFallback: true,
+    },
+    mode: "development",
+};
+
+module.exports = webpackConfig;
