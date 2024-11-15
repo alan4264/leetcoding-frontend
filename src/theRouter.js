@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import OldestDuePage from "./pages/OldestDuePage.jsx";
 
-function App() {
+function TheRouter() {
     return (
         <Router>
             <Routes>
@@ -11,4 +11,4 @@ function App() {
     );
 }
 
-export default App;
+export default TheRouter;

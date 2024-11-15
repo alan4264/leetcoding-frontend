@@ -2,7 +2,7 @@
   "name": "leetcoding-frontend",
   "version": "0.0.0",
   "description": "The React frontend of the Leetcoding web app project.",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "build": "webpack",
     "developmentServer": "webpack serve",

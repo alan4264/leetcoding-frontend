@@ -1,14 +1,14 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.js";
-import store from "./store.js";
+import TheRouter from "./theRouter.js";
+import reduxStore from "./reduxStore.js";
 import { Provider } from "react-redux";
 
 const root = createRoot(document.getElementById("root"));
 root.render(
     <React.StrictMode>
-        <Provider store={store}>
-            <App />
+        <Provider store={reduxStore}>
+            <TheRouter />
         </Provider>
     </React.StrictMode>
 );

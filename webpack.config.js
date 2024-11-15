@@ -4,7 +4,7 @@ const TerserWebpackPlugin = require("terser-webpack-plugin");
 
 const webpackConfig =  {
     watch: true,
-    entry: "./src/index.js",
+    entry: "./src/server.js",
     output: {
         path: path.resolve(__dirname, "build"),
         filename: "bundle.js",
