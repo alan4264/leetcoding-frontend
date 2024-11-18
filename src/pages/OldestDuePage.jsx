@@ -1,6 +1,8 @@
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
+import Button from "@mui/material/Button";
 import { useGetOldestDueQuestionQuery } from "../features/question/questionApi";
+
 
 const sliderMarks = [
     {value: -5, label:"Forgot"},
@@ -19,26 +21,28 @@ function OldestDuePage() {
     }
 
     return (
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", 
-                height: "100vh"}}>
-            <div style={{ display: "flex", flexDirection: "column"}}>
-                <a  href={question.url}
-                    target="_blank"
-                    style={{ fontFamily: "Calibri, sans-serif", fontSize: "46px",
-                        textAlign: "center", marginBottom: "20vh"}}>
-                    {question.id}
-                </a>
-                
-                <Box sx={{ width: 600 }}>
-                    <Slider defaultValue={1}
-                            step={1}
-                            marks={sliderMarks}
-                            min={-5}
-                            max={1}
-                            valueLabelDisplay="on"
-                    />
-                </Box>
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
+                justifyContent: "center", alignItems: "center" }}>
+            <a  href={question.url}
+                target="_blank"
+                style={{ fontFamily: "Calibri, sans-serif", fontSize: "46px",
+                    textAlign: "center", marginBottom: "20vh"}}>
+                {question.id}
+            </a>
+            <Box style={{ width: 600, marginBottom: "8vh" }}>
+                <Slider defaultValue={1}
+                        step={1}
+                        marks={sliderMarks}
+                        min={-5}
+                        max={1}
+                        valueLabelDisplay="on"
+                        sx={{ fontFamily: "Calibri" }}
+                />
+            </Box>
+            <Button variant="contained" 
+                    style={{ textTransform: "none" }}>
+                Submit
+            </Button>
         </div>
     );
 }

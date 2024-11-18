@@ -1,5 +1,6 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
 const TerserWebpackPlugin = require("terser-webpack-plugin");
 
 const webpackConfig =  {
@@ -25,6 +26,13 @@ const webpackConfig =  {
             template: path.resolve(__dirname, "public/index.html"),
             filename: "index.html",
         }),
+        new CopyWebpackPlugin({
+            patterns: [
+                {   from: "public/styles",
+                    to: "styles"
+                },
+            ],
+        })
     ],
     optimization: {
         minimizer: [
