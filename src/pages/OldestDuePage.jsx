@@ -1,7 +1,11 @@
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
 import Button from "@mui/material/Button";
-import { useGetOldestDueQuestionQuery } from "../features/question/questionApi";
+import { 
+    useGetOldestDueQuestionQuery, 
+    useReviewTodayMutation } 
+    from "../features/question/questionApi";
 
 
 const sliderMarks = [
@@ -15,9 +19,21 @@ const sliderMarks = [
 ];
 
 function OldestDuePage() {
-    const { data: question, isLoading} = useGetOldestDueQuestionQuery();
+    const [sliderValue, setSliderValue] = useState(1);
+    const { data: question, isLoading, refetch: refetchOldestDue} = useGetOldestDueQuestionQuery();
+    const [reviewToday] = useReviewTodayMutation();
+
     if (isLoading) {
         return "";
+    }
+
+    const sliderOnChange = (event, newSliderValue) => {
+        setSliderValue(newSliderValue);
+    }
+
+    async function buttonOnClick(event) {
+        await reviewToday(question).unwrap();
+        refetchOldestDue();
     }
 
     return (
@@ -30,7 +46,8 @@ function OldestDuePage() {
                 {question.id}
             </a>
             <Box style={{ width: 600, marginBottom: "8vh" }}>
-                <Slider defaultValue={1}
+                <Slider value={sliderValue}
+                        onChange={sliderOnChange}
                         step={1}
                         marks={sliderMarks}
                         min={-5}
@@ -39,9 +56,10 @@ function OldestDuePage() {
                         sx={{ fontFamily: "Calibri" }}
                 />
             </Box>
-            <Button variant="contained" 
+            <Button variant="contained"
+                    onClick={buttonOnClick}
                     style={{ textTransform: "none" }}>
-                Submit
+                Save
             </Button>
         </div>
     );

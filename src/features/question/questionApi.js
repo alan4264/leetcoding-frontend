@@ -7,8 +7,15 @@ const questionApi = createApi({
         getOldestDueQuestion: builder.query({
             query: () => "/oldestDue",
         }),
-    }),
+        reviewToday: builder.mutation({
+            query: (question) => ({
+                url: `/${question.id}/reviewToday`,
+                method: "PATCH",
+                body: question
+            })
+        })
+    })
 });
 
 export default questionApi;
-export const { useGetOldestDueQuestionQuery } = questionApi;
+export const { useGetOldestDueQuestionQuery, useReviewTodayMutation } = questionApi;
