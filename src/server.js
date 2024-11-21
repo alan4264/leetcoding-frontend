@@ -6,7 +6,7 @@ import { Provider } from "react-redux";
 import globalCssTheme from "../public/styles/theme.js"
 import { ThemeProvider } from "@mui/material/styles";
 
-const root = createRoot(document.getElementById("root"));
+const root = createRoot(document.getElementById("react-root"));
 
 root.render(
     <React.StrictMode>
