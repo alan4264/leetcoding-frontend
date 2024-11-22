@@ -16,7 +16,7 @@ const sliderMarks = [
     {value: 1, label:"Remember"},
 ];
 
-function OldestDuePage() {
+function ReviewPage() {
     const [sliderValue, setSliderValue] = useState(1);
     const { data: question, isLoading, refetch: refetchOldestDue} = useOldestDueQuery();
     const [reviewToday] = useReviewTodayMutation();
@@ -79,4 +79,4 @@ function OldestDuePage() {
     );
 }
 
-export default OldestDuePage;
+export default ReviewPage;
