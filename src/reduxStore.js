@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import questionApi from "./features/question/questionApi.js";
+import questionApi from "src/features/question/questionApi.js";
 
 const reduxStore = configureStore({
     reducer: {

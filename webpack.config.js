@@ -12,6 +12,7 @@ const webpackConfig =  {
     },
     resolve: {
         alias: {
+            // This is the only choice, since Webpack automatically adds a "src" to the path.
             "src": path.resolve(__dirname, "src")
         }
     },

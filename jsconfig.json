@@ -1,9 +1,6 @@
-// This file allows the IDE to recognize absolute import paths.
+// Allow the IDE to recognize absolute import paths.
 {
     "compilerOptions": {
         "baseUrl": "."
-    },
-    "include": [
-        "src/**/*"
-    ]
+    }
 }

@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
 import Button from "@mui/material/Button";
 import { useOldestDueQuery, useReviewTodayMutation
-} from "../features/question/questionApi";
+} from "src/features/question/questionApi";
 
 
 const sliderMarks = [
@@ -17,29 +17,29 @@ const sliderMarks = [
 ];
 
 function ReviewPage() {
-    const [sliderValue, setSliderValue] = useState(1);
     const { data: question, isLoading, refetch: refetchOldestDue} = useOldestDueQuery();
+    const [sliderValue, setSliderValue] = useState(1);
     const [reviewToday] = useReviewTodayMutation();
+    useEffect(moveButton, []);
 
-    useEffect(() => {
+    function moveButton() {
         // After the slider is rendered, move the button to its right.
-        const moveButton = new MutationObserver((records) => {
+        const move = new MutationObserver((records) => {
             records.forEach((record) => {
+                if (!document.querySelector("#slider")) {
+                    return;
+                }
                 const sliderRect = document.querySelector("#slider").getBoundingClientRect();
                 const button = document.querySelector("#button");
                 button.style.top = (sliderRect.top - 5) + "px";
                 button.style.left = (sliderRect.right + 100) + "px";
             });
         });
-        moveButton.observe(document.querySelector("#react-root"), 
+        move.observe(document.querySelector("#react-root"), 
             { childList: true, subtree: true });
-    }, []);
-
-    if (isLoading) {
-        return "";
     }
 
-    const sliderOnChange = (event, newSliderValue) => {
+    function sliderOnChange(event, newSliderValue) {
         setSliderValue(newSliderValue);
     }
 
@@ -48,6 +48,23 @@ function ReviewPage() {
         refetchOldestDue();
     }
 
+    // Loading. Show an empty page.
+    if (isLoading) {
+        return "";
+    }
+
+    // No due questions. Show just a message.
+    if (!question) {
+        return (
+            <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
+                justifyContent: "center", alignItems: "center" }}>
+                <h1>No due questions.</h1>
+            </div>
+            
+        );
+    }
+
+    // There's due question. Show link, slider, and button.
     return (
         <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
                 justifyContent: "center", alignItems: "center" }}>
