@@ -44,27 +44,29 @@ function ReviewPage() {
     }
 
     async function buttonOnClick(event) {
-        await reviewToday(question).unwrap();
+        const modifiedQuestion = { ...question };
+        modifiedQuestion.timesReviewed += sliderValue;
+        await reviewToday(modifiedQuestion).unwrap();
         refetchOldestDue();
     }
 
-    // Loading. Show an empty page.
+    // Loading. Show empty page.
     if (isLoading) {
         return "";
     }
 
-    // No due questions. Show just a message.
+    // No questions due. Show message.
     if (!question) {
         return (
             <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
                 justifyContent: "center", alignItems: "center" }}>
-                <h1>No due questions.</h1>
+                <h1>No questions due.</h1>
             </div>
             
         );
     }
 
-    // There's due question. Show link, slider, and button.
+    // There's a question due. Show link, slider, and button.
     return (
         <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
                 justifyContent: "center", alignItems: "center" }}>
