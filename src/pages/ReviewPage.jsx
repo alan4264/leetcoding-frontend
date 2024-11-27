@@ -69,7 +69,7 @@ function ReviewPage() {
     // There's a question due. Show link, slider, and button.
     return (
         <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
-                justifyContent: "center", alignItems: "center" }}>
+                justifyContent: "center", alignItems: "center", marginRight: "51px" }}>
             <a href={question.url}
                target="_blank"
                style={{ fontFamily: "Calibri, sans-serif", fontSize: "46px",
