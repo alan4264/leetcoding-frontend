@@ -3,16 +3,30 @@ import { DashboardLayout } from "@toolpad/core/DashboardLayout";
 import { ThemeProvider } from "@mui/material/styles";
 import { Outlet } from "react-router-dom";
 import muiTheme from "src/../public/styles/muiTheme.js"
+import ReviewIcon from "src/assets/icons/ReviewIcon.jsx";
 
+
+const leftBarLinks = [
+    {
+        segment: "review",
+        title: "Review",
+        icon: <ReviewIcon />
+    },
+];
 
 function LeftBar() {
     return (
-        <AppProvider>
+        <AppProvider
+            navigation={leftBarLinks}
+        >
             <DashboardLayout
                 defaultSidebarCollapsed={true}
                 sx={{
                     // Remove top bar.
                     "& div.MuiToolbar-gutters": {
+                        display: "none"
+                    },
+                    "& > header": {
                         display: "none"
                     },
                     "& > div.MuiDrawer-docked:nth-of-type(2)": {
