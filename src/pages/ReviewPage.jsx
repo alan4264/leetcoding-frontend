@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
-import Button from "@mui/material/Button";
 import { useOldestDueQuery, useReviewTodayMutation
 } from "src/features/question/questionApi";
 import CenteredColumn from "src/components/CenteredColumn.jsx";
+import SaveButton from "src/components/SaveButton.jsx";
 
 
 const sliderMarks = [
@@ -68,30 +67,32 @@ function ReviewPage() {
     // There's a question due. Show link, slider, and button.
     return (
         <CenteredColumn>
-            <a href={question.url}
-               target="_blank"
-               style={{ fontFamily: "Calibri, sans-serif", fontSize: "46px",
-                    textAlign: "center", marginBottom: "20vh"}}>
+            <a
+                href={question.url}
+                target="_blank"
+                style={{ fontFamily: "Calibri", fontSize: "46px",
+                    textAlign: "center", marginBottom: "20vh"}}
+            >
                 {question.id}
             </a>
-            <Box style={{ width: 600, marginBottom: "12vh" }}>
-                <Slider id="slider"
-                        value={sliderValue}
-                        onChange={sliderOnChange}
-                        step={1}
-                        marks={sliderMarks}
-                        min={-5}
-                        max={1}
-                        valueLabelDisplay="on"
-                        sx={{ fontFamily: "Calibri" }}
-                />
-            </Box>
-            <Button id="button"
-                    variant="contained"
-                    onClick={buttonOnClick}
-                    style={{ textTransform: "none", position: "absolute" }}>
+            <Slider
+                id="slider"
+                value={sliderValue}
+                onChange={sliderOnChange}
+                step={1}
+                marks={sliderMarks}
+                min={-5}
+                max={1}
+                valueLabelDisplay="on"
+                style={{ width: "600px", marginBottom: "12vh" }}
+            >
+            </Slider>
+            <SaveButton
+                onClick={buttonOnClick}
+                sx={{ position: "absolute" }}
+            >
                 Next
-            </Button>
+            </SaveButton>
         </CenteredColumn>
     );
 }
