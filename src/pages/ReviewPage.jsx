@@ -4,6 +4,7 @@ import Slider from "@mui/material/Slider";
 import Button from "@mui/material/Button";
 import { useOldestDueQuery, useReviewTodayMutation
 } from "src/features/question/questionApi";
+import CenteredColumn from "src/components/CenteredColumn.jsx";
 
 
 const sliderMarks = [
@@ -58,18 +59,15 @@ function ReviewPage() {
     // No questions due. Show message.
     if (!question) {
         return (
-            <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
-                justifyContent: "center", alignItems: "center" }}>
+            <CenteredColumn>
                 <h1>No questions due.</h1>
-            </div>
-            
+            </CenteredColumn>
         );
     }
 
     // There's a question due. Show link, slider, and button.
     return (
-        <div style={{ display: "flex", flexDirection: "column", height: "100vh", 
-                justifyContent: "center", alignItems: "center", marginRight: "51px" }}>
+        <CenteredColumn>
             <a href={question.url}
                target="_blank"
                style={{ fontFamily: "Calibri, sans-serif", fontSize: "46px",
@@ -94,7 +92,7 @@ function ReviewPage() {
                     style={{ textTransform: "none", position: "absolute" }}>
                 Next
             </Button>
-        </div>
+        </CenteredColumn>
     );
 }
 
