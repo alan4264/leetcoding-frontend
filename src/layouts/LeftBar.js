@@ -8,7 +8,41 @@ import muiTheme from "src/../public/styles/muiTheme.js"
 function LeftBar() {
     return (
         <AppProvider>
-            <DashboardLayout>
+            <DashboardLayout
+                defaultSidebarCollapsed={true}
+                sx={{
+                    // Remove top bar.
+                    "& div.MuiToolbar-gutters": {
+                        display: "none"
+                    },
+                    "& > div.MuiDrawer-docked:nth-of-type(2)": {
+                        // Reduce left bar width.
+                        width: "51px",
+                        "& > div": {
+                            width: "51px"
+                        },
+                        // Move the left bar buttons closer to the top.
+                        "& > div > nav": {
+                            paddingTop: "9px"
+                        },
+                        "& > div > nav > ul > li": {
+                            // Move the buttons a little bit to the left.
+                            paddingLeft: "0px",
+                            "& > a": {
+                                paddingLeft: "8px"
+                            },
+                            // Make the button's background color a square.
+                            paddingRight: "0px",
+                            "& > a > div:nth-child(1) > svg": {
+                                marginLeft: "2px",
+                                // Make the icon bigger.
+                                width: "30px",
+                                height: "30px"
+                            }
+                        }
+                    }
+                }}
+            >
                 <ThemeProvider theme={muiTheme}>
                     <Outlet />
                 </ThemeProvider>
