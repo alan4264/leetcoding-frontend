@@ -40,7 +40,9 @@ function ReviewPage() {
     }
 
     function sliderOnChange(event, newSliderValue) {
-        setSliderValue(newSliderValue);
+        setSliderValue((oldValue) =>
+            newSliderValue
+        );
     }
 
     async function buttonOnClick(event) {

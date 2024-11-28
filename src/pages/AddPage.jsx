@@ -1,22 +1,66 @@
-import Box from "@mui/material/Box";
 import CenteredColumn from "src/components/CenteredColumn.jsx";
 import TextField from "@mui/material/TextField";
 import SaveButton from "src/components/SaveButton.jsx";
+import { useState, useEffect } from "react";
+import { useReviewTodayMutation } from "src/features/question/questionApi";
 
+
+const emptyForm = {
+    "id": "",
+    "timesReviewed": ""
+};
 
 function AddPage() {
+    const [formValue, setFormValue] = useState(emptyForm);
+    const [reviewToday, reviewTodayStatus] = useReviewTodayMutation();
+    useEffect(clearFormIfSuccess, [reviewTodayStatus]);
+
+    function textFieldOnChange(event) {
+        const { name, value } = event.target;
+        setFormValue((oldValue) => (
+            {
+                ...oldValue,
+                [name]: value
+            }
+        ));
+    }
+
+    async function buttonOnClick(event) {
+        await reviewToday(formValue).unwrap();
+    }
+    
+    function clearFormIfSuccess() {
+        if (reviewTodayStatus.isSuccess == true) {
+            setFormValue((oldValue) =>
+                emptyForm
+            );
+        }
+    }
+
     return (
         <CenteredColumn>
-            <TextField 
+            <TextField
+                name="id"
+                value={formValue.id}
+                onChange={textFieldOnChange}
+                label="Quetion id"
+                variant="outlined"
+                autoComplete="off"
                 style={{width: "20ch", marginBottom: "2vh"}}
-                label="Quetion id" variant="outlined" autoComplete="false"
-            />
-            <TextField 
+            >
+            </TextField>
+            <TextField
+                name="timesReviewed"
+                value={formValue.timesReviewed}
+                onChange={textFieldOnChange}
+                label="Times reviewed"
+                variant="outlined"
+                autoComplete="off"
                 style={{width: "20ch", marginBottom: "2vh"}}
-                label="Times reviewed" variant="outlined" autoComplete="false"
-            />
+            >
+            </TextField>
             <SaveButton
-                // onClick={}
+                onClick={buttonOnClick}
             >
                 Next
             </SaveButton>
