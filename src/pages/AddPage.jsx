@@ -9,11 +9,11 @@ function AddPage() {
         <CenteredColumn>
             <TextField 
                 style={{width: "20ch", marginBottom: "2vh"}}
-                label="Quetion Id" variant="outlined" 
+                label="Quetion id" variant="outlined" autoComplete="false"
             />
             <TextField 
                 style={{width: "20ch", marginBottom: "2vh"}}
-                label="Times Reviewed" variant="outlined" 
+                label="Times reviewed" variant="outlined" autoComplete="false"
             />
             <SaveButton
                 // onClick={}

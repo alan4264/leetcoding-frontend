@@ -4,13 +4,19 @@ import { ThemeProvider } from "@mui/material/styles";
 import { Outlet } from "react-router-dom";
 import muiTheme from "src/../public/styles/muiTheme.js"
 import ReviewIcon from "src/assets/icons/ReviewIcon.jsx";
+import AddIcon from "src/assets/icons/AddIcon.jsx";
 
 
 const leftBarLinks = [
     {
         segment: "review",
         title: "Review",
-        icon: <ReviewIcon />
+        icon: <ReviewIcon></ReviewIcon>
+    },
+    {
+        segment: "add",
+        title: "Add",
+        icon: <AddIcon></AddIcon>
     },
 ];
 
