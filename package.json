@@ -4,9 +4,8 @@
   "description": "The React frontend of the Leetcoding web app project.",
   "main": "server.js",
   "scripts": {
-    "build": "webpack",
-    "developmentServer": "webpack serve",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "Build": "webpack",
+    "RunDevelopmentApp": "webpack serve"
   },
   "author": "",
   "license": "ISC",
