@@ -61,7 +61,7 @@ function ReviewPage() {
 
     // Error. Show error message.
     if (isError) {
-        return "leetcoding-backend API isn't running.";
+        return "Error: leetcoding-backend API isn't running.";
     }
 
     // No questions due. Show message.
