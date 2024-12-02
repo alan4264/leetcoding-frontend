@@ -17,7 +17,8 @@ const sliderMarks = [
 ];
 
 function ReviewPage() {
-    const { data: question, isLoading, refetch: refetchOldestDue} = useOldestDueQuery();
+    const { data: question, isLoading, isError, 
+        refetch: refetchOldestDue} = useOldestDueQuery();
     const [sliderValue, setSliderValue] = useState(1);
     const [reviewToday] = useReviewTodayMutation();
     useEffect(moveButton, []);
@@ -29,7 +30,8 @@ function ReviewPage() {
                 if (!document.querySelector("#slider")) {
                     return;
                 }
-                const sliderRect = document.querySelector("#slider").getBoundingClientRect();
+                const sliderRect = document.querySelector("#slider")
+                    .getBoundingClientRect();
                 const button = document.querySelector("#button");
                 button.style.top = (sliderRect.top - 5) + "px";
                 button.style.left = (sliderRect.right + 100) + "px";
@@ -55,6 +57,11 @@ function ReviewPage() {
     // Loading. Show empty page.
     if (isLoading) {
         return "";
+    }
+
+    // Error. Show error message.
+    if (isError) {
+        return "leetcoding-backend API isn't running.";
     }
 
     // No questions due. Show message.
