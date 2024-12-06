@@ -15,11 +15,12 @@ const sliderMarks = [
     {value: 0, label:""},
     {value: 1, label:"Remember"},
 ];
+const sliderInitialValue = 1;
 
 function ReviewPage() {
     const { data: question, isLoading, isError, 
         refetch: refetchOldestDue} = useOldestDueQuery();
-    const [sliderValue, setSliderValue] = useState(1);
+    const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
     useEffect(moveButton, []);
 
@@ -50,9 +51,11 @@ function ReviewPage() {
     async function buttonOnClick(event) {
         const modifiedQuestion = { ...question };
         modifiedQuestion.timesReviewed += sliderValue;
-        modifiedQuestion.timesReviewed = Math.max(modifiedQuestion.timesReviewed, 1);
         await reviewToday(modifiedQuestion).unwrap();
         refetchOldestDue();
+        setSliderValue((oldValue) =>
+            sliderInitialValue
+        );
     }
 
     // Loading. Show empty page.
