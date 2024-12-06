@@ -5,6 +5,7 @@ import { Outlet } from "react-router-dom";
 import muiTheme from "src/../public/styles/muiTheme.js"
 import ReviewIcon from "src/assets/icons/ReviewIcon.jsx";
 import AddIcon from "src/assets/icons/AddIcon.jsx";
+import { createTheme } from "@mui/material/styles";
 
 
 const leftBarLinks = [
@@ -20,10 +21,17 @@ const leftBarLinks = [
     },
 ];
 
+const theme = createTheme({
+    colorSchemes: {
+        light: {}
+    }
+});
+
 function LeftBar() {
     return (
         <AppProvider
             navigation={leftBarLinks}
+            theme={theme}
         >
             <DashboardLayout
                 defaultSidebarCollapsed={true}
