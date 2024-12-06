@@ -53,7 +53,7 @@ function LeftBar() {
                             },
                             // Make the button's background color a square.
                             paddingRight: "0px",
-                            "& > a > div:nth-child(1) > svg": {
+                            "& > a > div:nth-of-type(1) > svg": {
                                 marginLeft: "2px",
                                 // Make the icon bigger.
                                 width: "30px",

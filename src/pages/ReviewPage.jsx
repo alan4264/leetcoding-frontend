@@ -50,6 +50,7 @@ function ReviewPage() {
     async function buttonOnClick(event) {
         const modifiedQuestion = { ...question };
         modifiedQuestion.timesReviewed += sliderValue;
+        modifiedQuestion.timesReviewed = Math.max(modifiedQuestion.timesReviewed, 1);
         await reviewToday(modifiedQuestion).unwrap();
         refetchOldestDue();
     }

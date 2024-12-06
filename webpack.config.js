@@ -4,7 +4,6 @@ const CopyWebpackPlugin = require("copy-webpack-plugin");
 const TerserWebpackPlugin = require("terser-webpack-plugin");
 
 const webpackConfig =  {
-    watch: true,
     entry: "./src/server.js",
     output: {
         path: path.resolve(__dirname, "build"),
