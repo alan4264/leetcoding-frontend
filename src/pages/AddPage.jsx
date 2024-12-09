@@ -46,7 +46,7 @@ function AddPage() {
                 label="Quetion id"
                 variant="outlined"
                 autoComplete="off"
-                style={{width: "20ch", marginBottom: "2vh"}}
+                style={{ width: "20ch", marginBottom: "2vh" }}
             >
             </TextField>
             <TextField
@@ -56,7 +56,7 @@ function AddPage() {
                 label="Times reviewed"
                 variant="outlined"
                 autoComplete="off"
-                style={{width: "20ch", marginBottom: "2vh"}}
+                style={{ width: "20ch", marginBottom: "2vh" }}
             >
             </TextField>
             <SaveButton
