@@ -79,34 +79,41 @@ function ReviewPage() {
 
     // There's a question due. Show link, slider, and button.
     return (
-        <CenteredColumn>
-            <a
-                href={question.url}
-                target="_blank"
-                style={{ fontFamily: "Calibri", fontSize: "46px",
-                    textAlign: "center", marginBottom: "20vh"}}
-            >
-                {question.id}
-            </a>
-            <Slider
-                id="slider"
-                value={sliderValue}
-                onChange={sliderOnChange}
-                step={1}
-                marks={sliderMarks}
-                min={-5}
-                max={1}
-                valueLabelDisplay="on"
-                style={{ width: "600px", marginBottom: "12vh" }}
-            >
-            </Slider>
+        <div>
+            <CenteredColumn>
+                <a
+                    href={question.url}
+                    target="_blank"
+                    style={{ fontFamily: "Calibri", fontSize: "46px",
+                        textAlign: "center", marginBottom: "20vh"}}
+                >
+                    {question.id}
+                </a>
+                <Slider
+                    id="slider"
+                    value={sliderValue}
+                    onChange={sliderOnChange}
+                    step={1}
+                    marks={sliderMarks}
+                    min={-5}
+                    max={1}
+                    valueLabelDisplay="on"
+                    style={{ width: "600px", marginBottom: "12vh" }}
+                >
+                </Slider>
+            </CenteredColumn>
             <SaveButton
-                onClick={buttonOnClick}
-                sx={{ position: "absolute" }}
-            >
-                Next
+                    onClick={buttonOnClick}
+                    sx={{ position: "absolute" }}
+                >
+                    Next
             </SaveButton>
-        </CenteredColumn>
+            <p  
+                style={{ position: "absolute", top: 0, right: 20 }}
+            >
+                2 questions due
+            </p>
+        </div>
     );
 }
 
