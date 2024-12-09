@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Slider from "@mui/material/Slider";
-import { useOldestDueQuery, useReviewTodayMutation
+import { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation
 } from "src/features/question/questionApi";
 import CenteredColumn from "src/components/CenteredColumn.jsx";
 import SaveButton from "src/components/SaveButton.jsx";
@@ -18,14 +18,18 @@ const sliderMarks = [
 const sliderInitialValue = 1;
 
 function ReviewPage() {
-    const { data: question, isLoading, isError, 
-        refetch: refetchOldestDue} = useOldestDueQuery();
+    const { data: question, isLoading: isLoadingOldestDue, 
+        isError: isErrorOldestDue, refetch: refetchOldestDue } 
+        = useOldestDueQuery();
+    const { data: duesCount, isLoading: isLoadingDuesCount, 
+        isError: isErrorDuesCount, refetch: refetchDuesCount }
+        = useDuesCountQuery();
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
     useEffect(moveButton, []);
 
     function moveButton() {
-        // After the slider is rendered, move the button to its right.
+        // After the slider is rendered, move the button to the right of the slider.
         const move = new MutationObserver((records) => {
             records.forEach((record) => {
                 if (!document.querySelector("#slider")) {
@@ -52,6 +56,7 @@ function ReviewPage() {
         const modifiedQuestion = { ...question };
         modifiedQuestion.timesReviewed += sliderValue;
         await reviewToday(modifiedQuestion).unwrap();
+        refetchDuesCount();
         refetchOldestDue();
         setSliderValue((oldValue) =>
             sliderInitialValue
@@ -59,17 +64,19 @@ function ReviewPage() {
     }
 
     // Loading. Show empty page.
+    const isLoading = isLoadingOldestDue || isLoadingDuesCount;
     if (isLoading) {
         return "";
     }
 
     // Error. Show error message.
+    const isError = isErrorOldestDue || isErrorDuesCount;
     if (isError) {
         return "Error: leetcoding-backend API isn't running.";
     }
 
     // No questions due. Show message.
-    if (!question) {
+    if (duesCount == 0) {
         return (
             <CenteredColumn>
                 <h1>No questions due.</h1>
@@ -85,7 +92,7 @@ function ReviewPage() {
                     href={question.url}
                     target="_blank"
                     style={{ fontFamily: "Calibri", fontSize: "46px",
-                        textAlign: "center", marginBottom: "20vh"}}
+                        textAlign: "center", marginBottom: "20vh" }}
                 >
                     {question.id}
                 </a>
@@ -109,9 +116,10 @@ function ReviewPage() {
                     Next
             </SaveButton>
             <p  
-                style={{ position: "absolute", top: 0, right: 20 }}
+                style={{ position: "absolute", top: 0, left: 51 + 20,
+                    fontFamily: "Calibri", fontSize: "18px" }}
             >
-                2 questions due
+                {duesCount} questions due
             </p>
         </div>
     );

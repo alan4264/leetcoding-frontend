@@ -4,6 +4,9 @@ const questionApi = createApi({
     reducerPath: "questionApi",
     baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:8080/api/v1/questions" }),
     endpoints: (builder) => ({
+        duesCount: builder.query({
+            query: () => "/duesCount",
+        }),
         oldestDue: builder.query({
             query: () => "/oldestDue",
         }),
@@ -18,4 +21,5 @@ const questionApi = createApi({
 });
 
 export default questionApi;
-export const { useOldestDueQuery, useReviewTodayMutation } = questionApi;
+export const { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation } 
+    = questionApi;
