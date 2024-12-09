@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "Build": "webpack",
-    "RunDevelopmentApp": "webpack serve"
+    "RunDevelopmentServer": "webpack serve"
   },
   "author": "",
   "license": "ISC",
