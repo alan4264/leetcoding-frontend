@@ -5,7 +5,7 @@ import { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation
 import CenteredColumn from "src/components/CenteredColumn.jsx";
 import SaveButton from "src/components/SaveButton.jsx";
 import CopyIcon from "src/assets/icons/CopyIcon.jsx";
-
+import moveElementRight from "src/utils/react-tools";
 
 const sliderMarks = [
     {value: -5, label:"Forgot"},
@@ -27,25 +27,8 @@ function ReviewPage() {
         = useDuesCountQuery();
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
-    useEffect(moveButton, []);
-
-    function moveButton() {
-        // After the slider is rendered, move the button to the right of the slider.
-        const move = new MutationObserver((records) => {
-            records.forEach((record) => {
-                if (!document.querySelector("#slider")) {
-                    return;
-                }
-                const sliderRect = document.querySelector("#slider")
-                    .getBoundingClientRect();
-                const button = document.querySelector("#button");
-                button.style.top = (sliderRect.top - 5) + "px";
-                button.style.left = (sliderRect.right + 100) + "px";
-            });
-        });
-        move.observe(document.querySelector("#react-root"), 
-            { childList: true, subtree: true });
-    }
+    useEffect((() => moveElementRight("#button", "#slider", -5, 100))(), []);
+    useEffect((() => moveElementRight("#copyIcon", "#anchorTag", 15, 5))(), []);
 
     function sliderOnChange(event, newSliderValue) {
         setSliderValue((oldValue) =>
@@ -94,6 +77,7 @@ function ReviewPage() {
         <div>
             <CenteredColumn>
                 <a
+                    id="anchorTag"
                     href={question.url}
                     target="_blank"
                     onClick={anchorTagOnClick}
@@ -101,12 +85,13 @@ function ReviewPage() {
                         textAlign: "center", marginBottom: "20vh" }}
                 >
                     {question.id}
-                    <CopyIcon
-                        style={{ width: "0.7em", height: "0.7em", 
-                            position: "relative", top: "-8px", left: "3px" }}
-                    >
-                    </CopyIcon>
                 </a>
+                <CopyIcon
+                    id="copyIcon"
+                    style={{ width: "0.7em", height: "0.7em", 
+                        position: "absolute" }}
+                >
+                </CopyIcon>
                 <Slider
                     id="slider"
                     value={sliderValue}
