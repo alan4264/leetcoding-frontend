@@ -1,0 +1,10 @@
+import { createSvgIcon } from "@mui/material/utils";
+
+
+const CopyIcon = createSvgIcon(
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path fill="grey" d="M22,4.145,17.986,0H10A3,3,0,0,0,7,3V4H5A3,3,0,0,0,2,7V24H18V19h4ZM16,22H4V7A1,1,0,0,1,5,6H7V19h9ZM9,17V3a1,1,0,0,1,1-1h6V6h4V17Z"/>
+    </svg>
+);
+
+export default CopyIcon;

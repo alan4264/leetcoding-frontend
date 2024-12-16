@@ -4,6 +4,7 @@ import { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation
 } from "src/features/question/questionApi";
 import CenteredColumn from "src/components/CenteredColumn.jsx";
 import SaveButton from "src/components/SaveButton.jsx";
+import CopyIcon from "src/assets/icons/CopyIcon.jsx";
 
 
 const sliderMarks = [
@@ -52,6 +53,10 @@ function ReviewPage() {
         );
     }
 
+    async function anchorTagOnClick(event) {
+        await navigator.clipboard.writeText(question.id);
+    }
+
     async function buttonOnClick(event) {
         const modifiedQuestion = { ...question };
         modifiedQuestion.timesReviewed += sliderValue;
@@ -91,10 +96,16 @@ function ReviewPage() {
                 <a
                     href={question.url}
                     target="_blank"
+                    onClick={anchorTagOnClick}
                     style={{ fontFamily: "Calibri", fontSize: "46px",
                         textAlign: "center", marginBottom: "20vh" }}
                 >
                     {question.id}
+                    <CopyIcon
+                        style={{ width: "0.7em", height: "0.7em", 
+                            position: "relative", top: "-8px", left: "3px" }}
+                    >
+                    </CopyIcon>
                 </a>
                 <Slider
                     id="slider"
