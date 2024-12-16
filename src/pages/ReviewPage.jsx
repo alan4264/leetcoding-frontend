@@ -49,6 +49,7 @@ function ReviewPage() {
         setSliderValue((oldValue) =>
             sliderInitialValue
         );
+        document.querySelector("#copyIcon").style.visibility = "hidden";
     }
 
     // Loading. Show empty page.

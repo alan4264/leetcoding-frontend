@@ -9,12 +9,12 @@ function moveElementRight(moveElementId, waitForElementId, top, left) {
                 if (!document.querySelector(waitForElementId)) {
                     return;
                 }
-                console.log(waitForElementId);
                 const waitForElementRect = document.querySelector(waitForElementId)
                     .getBoundingClientRect();
                 const moveElement = document.querySelector(moveElementId);
                 moveElement.style.top = (waitForElementRect.top + top) + "px";
                 moveElement.style.left = (waitForElementRect.right + left) + "px";
+                moveElement.style.removeProperty("visibility");
             });
         });
         move.observe(document.querySelector("#react-root"), 
