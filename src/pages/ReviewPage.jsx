@@ -7,6 +7,7 @@ import SaveButton from "src/components/SaveButton.jsx";
 import CopyIcon from "src/assets/icons/CopyIcon.jsx";
 import moveElementRight from "src/utils/react-tools";
 
+
 const sliderMarks = [
     {value: -5, label:"Forgot"},
     {value: -4, label:""},
@@ -27,8 +28,8 @@ function ReviewPage() {
         = useDuesCountQuery();
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
-    useEffect((() => moveElementRight("#button", "#slider", -5, 100))(), []);
-    useEffect((() => moveElementRight("#copyIcon", "#anchorTag", 15, 5))(), []);
+    useEffect(() => moveElementRight("#button", "#slider", -5, 100));
+    useEffect(() => moveElementRight("#copyIcon", "#anchorTag", 5, 2));
 
     function sliderOnChange(event, newSliderValue) {
         setSliderValue((oldValue) =>
@@ -49,7 +50,6 @@ function ReviewPage() {
         setSliderValue((oldValue) =>
             sliderInitialValue
         );
-        document.querySelector("#copyIcon").style.visibility = "hidden";
     }
 
     // Loading. Show empty page.
