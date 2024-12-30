@@ -28,7 +28,7 @@ function ReviewPage() {
         = useDuesCountQuery();
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
-    useEffect(() => moveElementRight("#button", "#slider", -5, 100));
+    useEffect(() => moveElementRight("#saveButton", "#slider", -5, 100));
     useEffect(() => moveElementRight("#copyButton", "#anchorTag", 5, 2));
 
     function sliderOnChange(event, newSliderValue) {
@@ -37,11 +37,11 @@ function ReviewPage() {
         );
     }
 
-    async function anchorTagOnClick(event) {
+    async function copyQuestionId(event) {
         await navigator.clipboard.writeText(question.id);
     }
 
-    async function buttonOnClick(event) {
+    async function saveButtonOnClick(event) {
         const modifiedQuestion = { ...question };
         modifiedQuestion.timesReviewed += sliderValue;
         await reviewToday(modifiedQuestion).unwrap();
@@ -52,19 +52,19 @@ function ReviewPage() {
         );
     }
 
-    // Loading. Show empty page.
+    // Loading.
     const isLoading = isLoadingOldestDue || isLoadingDuesCount;
     if (isLoading) {
         return "";
     }
 
-    // Error. Show error message.
+    // Error.
     const isError = isErrorOldestDue || isErrorDuesCount;
     if (isError) {
         return "Error: leetcoding-backend API isn't running.";
     }
 
-    // No questions due. Show message.
+    // No questions due.
     if (duesCount == 0) {
         return (
             <CenteredColumn>
@@ -73,7 +73,7 @@ function ReviewPage() {
         );
     }
 
-    // There's a question due. Show link, slider, and button.
+    // There's a question due.
     return (
         <div>
             <CenteredColumn>
@@ -81,7 +81,7 @@ function ReviewPage() {
                     id="anchorTag"
                     href={question.url}
                     target="_blank"
-                    onClick={anchorTagOnClick}
+                    onClick={copyQuestionId}
                     style={{ fontFamily: "Calibri", fontSize: "46px",
                         textAlign: "center", marginBottom: "20vh" }}
                 >
@@ -90,6 +90,7 @@ function ReviewPage() {
                 <button 
                     type="button"
                     id="copyButton"
+                    onClick={copyQuestionId}
                     style={{ 
                         position: "absolute", 
                         display: "inline-flex",
@@ -116,7 +117,7 @@ function ReviewPage() {
                 </Slider>
             </CenteredColumn>
             <SaveButton
-                    onClick={buttonOnClick}
+                    onClick={saveButtonOnClick}
                     sx={{ position: "absolute" }}
                 >
                     Next
