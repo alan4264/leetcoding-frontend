@@ -1,9 +1,8 @@
 import Button from "@mui/material/Button";
 
-function SaveButton(props) {
+function NextButton(props) {
     return (
         <Button 
-            id="saveButton"
             variant="contained"
             style={{ textTransform: "none" }}
             {...props}
@@ -11,7 +10,6 @@ function SaveButton(props) {
             {props.children}
         </Button>
     );
-
 }
 
-export default SaveButton;
+export default NextButton;

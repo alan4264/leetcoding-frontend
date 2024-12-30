@@ -3,7 +3,7 @@ import Slider from "@mui/material/Slider";
 import { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation
 } from "src/features/question/questionApi";
 import CenteredColumn from "src/components/CenteredColumn.jsx";
-import SaveButton from "src/components/SaveButton.jsx";
+import NextButton from "src/components/NextButton.jsx";
 import CopyIcon from "src/assets/icons/CopyIcon.jsx";
 import moveElementRight from "src/utils/react-tools";
 
@@ -28,7 +28,7 @@ function ReviewPage() {
         = useDuesCountQuery();
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
-    useEffect(() => moveElementRight("#saveButton", "#slider", -5, 100));
+    useEffect(() => moveElementRight("#nextButton", "#slider", -5, 100));
     useEffect(() => moveElementRight("#copyButton", "#anchorTag", 5, 2));
 
     function sliderOnChange(event, newSliderValue) {
@@ -116,12 +116,13 @@ function ReviewPage() {
                 >
                 </Slider>
             </CenteredColumn>
-            <SaveButton
-                    onClick={saveButtonOnClick}
-                    sx={{ position: "absolute" }}
-                >
-                    Next
-            </SaveButton>
+            <NextButton
+                id="nextButton"
+                onClick={saveButtonOnClick}
+                sx={{ position: "absolute" }}
+            >
+                Next
+            </NextButton>
             <p  
                 style={{ position: "absolute", top: 0, left: 51 + 20,
                     fontFamily: "Calibri", fontSize: "18px" }}

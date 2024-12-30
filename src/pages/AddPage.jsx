@@ -1,6 +1,6 @@
 import CenteredColumn from "src/components/CenteredColumn.jsx";
 import TextField from "@mui/material/TextField";
-import SaveButton from "src/components/SaveButton.jsx";
+import NextButton from "src/components/NextButton.jsx";
 import { useState, useEffect } from "react";
 import { useReviewTodayMutation } from "src/features/question/questionApi";
 
@@ -59,12 +59,11 @@ function AddPage() {
                 style={{ width: "20ch", marginBottom: "2vh" }}
             >
             </TextField>
-            <SaveButton
+            <NextButton
                 onClick={buttonOnClick}
             >
                 Next
-            </SaveButton>
-
+            </NextButton>
         </CenteredColumn>
     );
 }
