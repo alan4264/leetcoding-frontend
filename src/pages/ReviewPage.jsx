@@ -29,7 +29,7 @@ function ReviewPage() {
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
     useEffect(() => moveElementRight("#button", "#slider", -5, 100));
-    useEffect(() => moveElementRight("#copyIcon", "#anchorTag", 5, 2));
+    useEffect(() => moveElementRight("#copyButton", "#anchorTag", 5, 2));
 
     function sliderOnChange(event, newSliderValue) {
         setSliderValue((oldValue) =>
@@ -87,12 +87,21 @@ function ReviewPage() {
                 >
                     {question.id}
                 </a>
-                <CopyIcon
-                    id="copyIcon"
-                    style={{ width: "0.7em", height: "0.7em", 
-                        position: "absolute" }}
+                <button 
+                    type="button"
+                    id="copyButton"
+                    style={{ 
+                        position: "absolute", 
+                        display: "inline-flex",
+                        background: "none", border: "none", padding: 0,
+                        cursor: "pointer"
+                     }}
                 >
-                </CopyIcon>
+                    <CopyIcon
+                        style={{ width: "0.7em", height: "0.7em" }}
+                    >
+                    </CopyIcon>
+                </button>
                 <Slider
                     id="slider"
                     value={sliderValue}
