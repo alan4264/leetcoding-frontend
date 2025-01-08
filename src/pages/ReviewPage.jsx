@@ -38,7 +38,8 @@ function ReviewPage() {
     }
 
     async function copyQuestionId(event) {
-        await navigator.clipboard.writeText(question.id);
+        let copiedText = `###### ${question.id}:`;
+        await navigator.clipboard.writeText(copiedText);
     }
 
     async function saveButtonOnClick(event) {
