@@ -7,8 +7,8 @@ const questionApi = createApi({
         duesCount: builder.query({
             query: () => "/duesCount",
         }),
-        oldestDue: builder.query({
-            query: () => "/oldestDue",
+        dueQuestionToReviewFirst: builder.query({
+            query: () => "/dueQuestionToReviewFirst",
         }),
         reviewToday: builder.mutation({
             query: (question) => ({
@@ -21,5 +21,5 @@ const questionApi = createApi({
 });
 
 export default questionApi;
-export const { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation } 
+export const { useDuesCountQuery, useDueQuestionToReviewFirstQuery, useReviewTodayMutation } 
     = questionApi;

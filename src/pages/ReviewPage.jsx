@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Slider from "@mui/material/Slider";
-import { useDuesCountQuery, useOldestDueQuery, useReviewTodayMutation
+import { useDuesCountQuery, useDueQuestionToReviewFirstQuery, useReviewTodayMutation
 } from "src/features/question/questionApi";
 import CenteredColumn from "src/components/CenteredColumn.jsx";
 import NextButton from "src/components/NextButton.jsx";
@@ -20,11 +20,15 @@ const sliderMarks = [
 const sliderInitialValue = 1;
 
 function ReviewPage() {
-    const { data: question, isLoading: isLoadingOldestDue, 
-        isError: isErrorOldestDue, refetch: refetchOldestDue } 
-        = useOldestDueQuery();
-    const { data: duesCount, isLoading: isLoadingDuesCount, 
-        isError: isErrorDuesCount, refetch: refetchDuesCount }
+    const { data: question, 
+            isLoading: isLoadingDueQuestion, 
+            isError: isErrorDueQuestion, 
+            refetch: refetchDueQuestion } 
+        = useDueQuestionToReviewFirstQuery();
+    const { data: duesCount, 
+            isLoading: isLoadingDuesCount, 
+            isError: isErrorDuesCount, 
+            refetch: refetchDuesCount }
         = useDuesCountQuery();
     const [sliderValue, setSliderValue] = useState(sliderInitialValue);
     const [reviewToday] = useReviewTodayMutation();
@@ -47,22 +51,22 @@ function ReviewPage() {
         modifiedQuestion.timesReviewed += sliderValue;
         await reviewToday(modifiedQuestion).unwrap();
         refetchDuesCount();
-        refetchOldestDue();
+        refetchDueQuestion();
         setSliderValue((oldValue) =>
             sliderInitialValue
         );
     }
 
     // Loading.
-    const isLoading = isLoadingOldestDue || isLoadingDuesCount;
+    const isLoading = isLoadingDueQuestion || isLoadingDuesCount;
     if (isLoading) {
         return "";
     }
 
     // Error.
-    const isError = isErrorOldestDue || isErrorDuesCount;
+    const isError = isErrorDueQuestion || isErrorDuesCount;
     if (isError) {
-        return "Error: leetcoding-backend API isn't running.";
+        return "Error: An error occurred when connecting to the leetcoding-backend API.";
     }
 
     // No questions due.
