@@ -7,7 +7,7 @@ import { useReviewTodayMutation } from "src/features/question/questionApi";
 
 const emptyForm = {
     "id": "",
-    "timesReviewed": ""
+    "timesReviewed": "1"
 };
 
 function AddPage() {
